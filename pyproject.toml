@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synapse-resume"
+version = "0.1.0"
+description = "Cross-agent session resume: discover and re-enter recent Codex / Claude / Gemini / Devin sessions."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Fernando Ferrari" }]
+keywords = ["agents", "resume", "codex", "claude", "gemini", "cli", "tui"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["build>=1.2", "pytest>=8", "pytest-timeout>=2.3", "ruff>=0.5", "mypy>=1.10"]
+
+[project.scripts]
+synapse-resume = "synapse_resume.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+timeout = 60
+timeout_method = "thread"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src/synapse_resume", "tests"]
